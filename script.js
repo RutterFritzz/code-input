@@ -1,5 +1,5 @@
 const CORRECT_CODE = [1, 2, 3, 4];
-const THINKING_MS = 2200;
+const THINKING_MS = 3900;
 const CONFETTI_COLORS = ["#f4a7b9", "#f2c14e", "#7ec8b8", "#7eb6d9", "#2f5d56", "#fff4d6"];
 
 const form = document.getElementById("code-form");
@@ -116,7 +116,7 @@ form.addEventListener("submit", (event) => {
     const isCorrect = entered.every((num, index) => num === CORRECT_CODE[index]);
 
     setFormLocked(true);
-    showMessage("Valideren...", "thinking");
+    showMessage("Even checken...", "thinking");
 
     setTimeout(() => {
         if (isCorrect) {
