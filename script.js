@@ -1,5 +1,5 @@
-// Order: triangle, square, circle
-const CORRECT_CODE = [5, 3, 8];
+// Order: triangle, circle, square
+const CORRECT_CODE = [5, 8, 3];
 const THINKING_MS = 3900;
 const CONFETTI_COLORS = ["#f4a7b9", "#f2c14e", "#7ec8b8", "#7eb6d9", "#2f5d56", "#fff4d6"];
 

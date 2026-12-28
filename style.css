@@ -215,11 +215,11 @@ h1 {
     animation-delay: 0s;
 }
 
-.digits.success-pop .digit-square {
+.digits.success-pop .digit-circle {
     animation-delay: 0.07s;
 }
 
-.digits.success-pop .digit-circle {
+.digits.success-pop .digit-square {
     animation-delay: 0.14s;
 }
 
