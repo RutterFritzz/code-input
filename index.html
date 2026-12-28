@@ -16,13 +16,12 @@
     <main>
         <h1>Westhuis</h1>
         <p class="subtitle">Familiedag 2026</p>
-        <p class="hint">Voer de vier cijfers in</p>
+        <p class="hint">Voer de drie cijfers in</p>
         <form id="code-form">
             <div class="digits" role="group" aria-label="Code">
-                <input class="digit digit-1" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Cijfer 1" autocomplete="off" required>
-                <input class="digit digit-2" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Cijfer 2" autocomplete="off" required>
-                <input class="digit digit-3" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Cijfer 3" autocomplete="off" required>
-                <input class="digit digit-4" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Cijfer 4" autocomplete="off" required>
+                <input class="digit digit-triangle" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Driehoek" autocomplete="off" required>
+                <input class="digit digit-square" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Vierkant" autocomplete="off" required>
+                <input class="digit digit-circle" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Cirkel" autocomplete="off" required>
             </div>
             <button type="submit" id="submit">Controleer</button>
             <p class="message" id="message" aria-live="polite"></p>

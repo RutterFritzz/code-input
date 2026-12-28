@@ -7,11 +7,10 @@
     --btn-hover: #244943;
     --ok: #2d6a4f;
     --err: #9b2c2c;
-    --digit-1: #ff003c;
-    --digit-2: #c3ed2d;
-    --digit-3: #00bc35;
-    --digit-4: #007ecc;
-    --shadow: 0 18px 40px rgba(42, 53, 50, 0.12);
+    --triangle: #dc4068;
+    --square: #f7bf3a;
+    --circle: #2f86c1;
+    --shadow: drop-shadow(0 12px 16px rgba(42, 53, 50, 0.2));
 }
 
 *,
@@ -34,9 +33,10 @@ body {
     font-family: "Nunito", sans-serif;
     color: var(--ink);
     background:
-        radial-gradient(circle at 12% 18%, rgba(244, 167, 185, 0.35), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(126, 182, 217, 0.35), transparent 40%),
-        radial-gradient(circle at 70% 88%, rgba(242, 193, 78, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 18%, rgba(244, 140, 170, 0.6), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(110, 180, 228, 0.6), transparent 40%),
+        radial-gradient(circle at 82% 88%, rgba(247, 191, 58, 0.55), transparent 45%),
+        radial-gradient(circle at 10% 92%, rgba(126, 200, 184, 0.6), transparent 42%),
         linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
     animation: fade-in 0.7s ease both;
 }
@@ -89,40 +89,43 @@ h1 {
 }
 
 .digit {
-    width: 4.1rem;
-    height: 5rem;
+    width: 6rem;
+    height: 6rem;
+    padding: 0;
     border: 0;
-    border-radius: 1rem;
+    border-radius: 0;
     text-align: center;
     font-family: "Fraunces", serif;
     font-size: 2.1rem;
     font-weight: 700;
-    color: var(--ink);
-    box-shadow: var(--shadow);
+    color: #fff;
+    filter: var(--shadow);
     outline: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    caret-color: var(--ink);
+    transition: transform 0.2s ease, filter 0.2s ease;
+    caret-color: #fff;
 }
 
 .digit:focus {
     transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 22px 36px rgba(42, 53, 50, 0.18);
+    filter: drop-shadow(0 16px 18px rgba(42, 53, 50, 0.32));
 }
 
-.digit-1 {
-    background: var(--digit-1);
+/* Rounded triangle; the fill matches --triangle, which an SVG url can't reference */
+.digit-triangle {
+    padding-top: 1.7rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 11 91 91H9Z' fill='%23dc4068' stroke='%23dc4068' stroke-width='16' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-.digit-2 {
-    background: var(--digit-2);
+.digit-square {
+    border-radius: 1rem;
+    background: var(--square);
+    color: var(--ink);
+    caret-color: var(--ink);
 }
 
-.digit-3 {
-    background: var(--digit-3);
-}
-
-.digit-4 {
-    background: var(--digit-4);
+.digit-circle {
+    border-radius: 50%;
+    background: var(--circle);
 }
 
 #submit {
@@ -201,20 +204,16 @@ h1 {
     animation: digit-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.digits.success-pop .digit-1 {
+.digits.success-pop .digit-triangle {
     animation-delay: 0s;
 }
 
-.digits.success-pop .digit-2 {
+.digits.success-pop .digit-square {
     animation-delay: 0.07s;
 }
 
-.digits.success-pop .digit-3 {
+.digits.success-pop .digit-circle {
     animation-delay: 0.14s;
-}
-
-.digits.success-pop .digit-4 {
-    animation-delay: 0.21s;
 }
 
 body.success {
@@ -316,7 +315,6 @@ body.success #submit {
 
     100% {
         transform: scale(1.05) translateY(0);
-        box-shadow: 0 18px 34px rgba(42, 53, 50, 0.2);
     }
 }
 
@@ -383,10 +381,13 @@ body.success #submit {
 
 @media (max-width: 420px) {
     .digit {
-        width: 3.5rem;
-        height: 4.4rem;
+        width: 5.2rem;
+        height: 5.2rem;
         font-size: 1.8rem;
-        border-radius: 0.85rem;
+    }
+
+    .digit-triangle {
+        padding-top: 1.5rem;
     }
 
     .digits {
