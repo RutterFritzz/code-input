@@ -56,6 +56,13 @@ h1 {
     animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.title-line {
+    display: block;
+    margin-top: 0.2em;
+    font-size: 0.58em;
+    letter-spacing: -0.02em;
+}
+
 .subtitle {
     margin: 0.55rem 0 0;
     font-family: "Fraunces", serif;
